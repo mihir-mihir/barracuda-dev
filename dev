@@ -1,0 +1,9 @@
+#!/bin/bash
+if [ "$#" -ne 1 ]; then
+    echo "Usage: ./dev <barracuda-repo>" 
+    exit 1
+fi
+export BASE_IMAGE=$1
+cd ${BASE_IMAGE} && podman compose build && cd ../
+podman compose build --build-arg BASE_IMAGE=${BASE_IMAGE} 
+podman compose run --rm barracuda-dev bash

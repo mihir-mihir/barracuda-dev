@@ -1,0 +1,14 @@
+services:
+  barracuda-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: barracuda-dev
+    image: barracuda-dev
+    tty: true
+    network_mode: host
+    volumes:
+      - ${HOME}/.ssh:/root/.ssh
+      - ${HOME}/.gitconfig:/root/.gitconfig
+      - ${HOME}/.vimrc:/root/.vimrc
+      - ${PWD}/${BASE_IMAGE}:/opt/${BASE_IMAGE}
